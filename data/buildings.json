@@ -1,0 +1,30 @@
+{
+  "buildings": [
+	{
+	  "id": "stockpile",
+	  "cost": {
+		"wood": 3
+	  }
+	},
+	{
+	  "id": "shelter",
+	  "cost": {
+		"wood": 5
+	  }
+	},
+	{
+	  "id": "campfire",
+	  "cost": {
+		"wood": 4
+	  }
+	},
+	{
+	  "id": "archive_beacon",
+	  "cost": {
+		"wood": 6,
+		"scrap": 4,
+		"data": 2
+	  }
+	}
+  ]
+}

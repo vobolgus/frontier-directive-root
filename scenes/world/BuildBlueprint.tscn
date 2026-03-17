@@ -1,0 +1,48 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/build_blueprint.gd" id="1"]
+
+[node name="BuildBlueprint" type="Node2D"]
+script = ExtResource("1")
+
+[node name="SelectionRing" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-44, 0, 0, -44, 44, 0, 0, 44)
+color = Color(0.78, 0.88, 0.98, 0.42)
+
+[node name="BlueprintBody" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+color = Color(0.39, 0.67, 0.95, 0.35)
+
+[node name="BuiltBody" type="Polygon2D" parent="."]
+visible = false
+polygon = PackedVector2Array(-32, -32, 32, -32, 32, 32, -32, 32)
+color = Color(0.63, 0.52, 0.36, 1)
+
+[node name="Sprite" type="Sprite2D" parent="."]
+position = Vector2(0, -2)
+
+[node name="Accent" type="Polygon2D" parent="."]
+position = Vector2(0, -8)
+polygon = PackedVector2Array(-14, 0, 0, -14, 14, 0, 0, 14)
+color = Color(0.94, 0.82, 0.62, 0.92)
+
+[node name="IconLabel" type="Label" parent="."]
+offset_left = -34.0
+offset_top = -24.0
+offset_right = 34.0
+offset_bottom = 2.0
+horizontal_alignment = 1
+text = "HUT"
+theme_override_font_sizes/font_size = 9
+mouse_filter = 2
+
+[node name="Label" type="Label" parent="."]
+offset_left = -96.0
+offset_top = 40.0
+offset_right = 96.0
+offset_bottom = 72.0
+horizontal_alignment = 1
+text = "Shelter Blueprint\nPending build"
+theme_override_font_sizes/font_size = 10
+mouse_filter = 2

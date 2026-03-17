@@ -1,0 +1,33 @@
+{
+  "run_goal_seconds": 720,
+  "crisis_start_seconds": 360,
+  "crisis_warning_seconds": 105,
+  "crisis_fail_seconds": 135,
+  "starting_colonists": 3,
+  "starting_food": 5,
+  "food_drain_seconds": 34,
+  "crisis_food_drain_multiplier": 0.5,
+  "starvation_fail_seconds": 24,
+  "low_food_threshold": 3,
+  "colonist_hunger_decay_per_second": 0.8,
+  "colonist_rest_decay_idle_per_second": 0.35,
+  "colonist_rest_decay_work_per_second": 0.7,
+  "colonist_safety_decay_crisis_per_second": 1.1,
+  "colonist_safety_recovery_per_second": 0.6,
+  "colonist_morale_adjust_per_second": 6.0,
+  "colonist_need_warning_threshold": 45.0,
+  "colonist_need_critical_threshold": 18.0,
+  "colonist_eat_seconds": 2.0,
+  "colonist_rest_seconds": 4.0,
+  "colonist_take_cover_seconds": 2.5,
+  "storm_outdoor_move_speed_multiplier": 0.68,
+  "storm_outdoor_work_speed_multiplier": 0.64,
+  "storm_shelter_radius": 54.0,
+  "data_archive_point_threshold": 3,
+  "map_size_tiles": [
+    60,
+    34
+  ],
+  "tile_size": 32,
+  "milestone": "charge_archive_beacon"
+}

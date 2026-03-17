@@ -1,0 +1,1098 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1"]
+[ext_resource type="Theme" path="res://assets/ui/frontier_theme.tres" id="2"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/timer.svg" id="3"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/task.svg" id="4"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/alert.svg" id="5"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/food.svg" id="6"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/wood.svg" id="7"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/scrap.svg" id="8"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/archive.svg" id="9"]
+[ext_resource type="Texture2D" path="res://assets/ui/icons/order.svg" id="10"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1")
+theme = ExtResource("2")
+
+[node name="ThreatOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="TopBar" type="PanelContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 16.0
+offset_top = 12.0
+offset_right = -16.0
+offset_bottom = 62.0
+
+[node name="TopMargin" type="MarginContainer" parent="TopBar"]
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 4
+
+[node name="TopRow" type="HBoxContainer" parent="TopBar/TopMargin"]
+theme_override_constants/separation = 10
+
+[node name="StatusPanel" type="PanelContainer" parent="TopBar/TopMargin/TopRow"]
+
+[node name="StatusMargin" type="MarginContainer" parent="TopBar/TopMargin/TopRow/StatusPanel"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="StatusStack" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin"]
+theme_override_constants/separation = 14
+
+[node name="RunRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack"]
+theme_override_constants/separation = 5
+
+[node name="RunIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack/RunRow"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RunLabel" type="Label" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack/RunRow"]
+text = "00:00  Landing"
+theme_override_font_sizes/font_size = 13
+
+[node name="TaskRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack"]
+theme_override_constants/separation = 5
+
+[node name="TaskIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack/TaskRow"]
+custom_minimum_size = Vector2(12, 12)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaskLabel" type="Label" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack/TaskRow"]
+tooltip_text = "Open tasks"
+text = "0"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.50, 0.56, 0.60, 1)
+
+[node name="ThreatRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack"]
+theme_override_constants/separation = 5
+
+[node name="ThreatIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack/ThreatRow"]
+custom_minimum_size = Vector2(12, 12)
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ThreatLabel" type="Label" parent="TopBar/TopMargin/TopRow/StatusPanel/StatusMargin/StatusStack/ThreatRow"]
+text = "Idle"
+theme_override_font_sizes/font_size = 11
+theme_override_colors/font_color = Color(0.88, 0.72, 0.50, 1)
+
+[node name="AlertPanel" type="PanelContainer" parent="TopBar/TopMargin/TopRow"]
+size_flags_horizontal = 3
+
+[node name="AlertMargin" type="MarginContainer" parent="TopBar/TopMargin/TopRow/AlertPanel"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="AlertStack" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/AlertPanel/AlertMargin"]
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="AlertHeaderRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/AlertPanel/AlertMargin/AlertStack"]
+theme_override_constants/separation = 5
+
+[node name="AlertIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/AlertPanel/AlertMargin/AlertStack/AlertHeaderRow"]
+custom_minimum_size = Vector2(12, 12)
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="AlertCaption" type="Label" parent="TopBar/TopMargin/TopRow/AlertPanel/AlertMargin/AlertStack/AlertHeaderRow"]
+visible = false
+text = "ALERT"
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.72, 0.56, 0.38, 1)
+
+[node name="AlertLabel" type="Label" parent="TopBar/TopMargin/TopRow/AlertPanel/AlertMargin/AlertStack"]
+text = "Stable"
+theme_override_font_sizes/font_size = 12
+autowrap_mode = 2
+
+[node name="ResourcePanel" type="PanelContainer" parent="TopBar/TopMargin/TopRow"]
+
+[node name="ResourceMargin" type="MarginContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 6
+
+[node name="ResourceRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin"]
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="FoodRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow"]
+theme_override_constants/separation = 4
+
+[node name="FoodIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/FoodRow"]
+custom_minimum_size = Vector2(14, 14)
+tooltip_text = "Food"
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="FoodValueLabel" type="Label" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/FoodRow"]
+text = "0"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.68, 0.82, 0.52, 1)
+
+[node name="MealsRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow"]
+theme_override_constants/separation = 4
+
+[node name="MealsIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/MealsRow"]
+custom_minimum_size = Vector2(14, 14)
+tooltip_text = "Meals"
+texture = ExtResource("6")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MealsValueLabel" type="Label" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/MealsRow"]
+text = "0"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.88, 0.72, 0.50, 1)
+
+[node name="DataRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow"]
+theme_override_constants/separation = 4
+
+[node name="DataIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/DataRow"]
+custom_minimum_size = Vector2(14, 14)
+tooltip_text = "Data"
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="DataValueLabel" type="Label" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/DataRow"]
+text = "0"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.52, 0.76, 0.82, 1)
+
+[node name="WoodRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow"]
+theme_override_constants/separation = 4
+
+[node name="WoodIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/WoodRow"]
+custom_minimum_size = Vector2(14, 14)
+tooltip_text = "Wood"
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="WoodValueLabel" type="Label" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/WoodRow"]
+text = "0"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.78, 0.70, 0.50, 1)
+
+[node name="ScrapRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow"]
+theme_override_constants/separation = 4
+
+[node name="ScrapIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/ScrapRow"]
+custom_minimum_size = Vector2(14, 14)
+tooltip_text = "Scrap"
+texture = ExtResource("8")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ScrapValueLabel" type="Label" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/ScrapRow"]
+text = "0"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.68, 0.74, 0.78, 1)
+
+[node name="ArchiveRow" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow"]
+theme_override_constants/separation = 4
+
+[node name="ArchiveIcon" type="TextureRect" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/ArchiveRow"]
+custom_minimum_size = Vector2(14, 14)
+tooltip_text = "Archive"
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ArchiveValueLabel" type="Label" parent="TopBar/TopMargin/TopRow/ResourcePanel/ResourceMargin/ResourceRow/ArchiveRow"]
+text = "0"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.86, 0.80, 0.56, 1)
+
+[node name="MenuPanel" type="PanelContainer" parent="TopBar/TopMargin/TopRow"]
+
+[node name="MenuMargin" type="MarginContainer" parent="TopBar/TopMargin/TopRow/MenuPanel"]
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="MenuStack" type="VBoxContainer" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin"]
+theme_override_constants/separation = 0
+
+[node name="MenuButtons" type="VBoxContainer" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack"]
+theme_override_constants/separation = 0
+
+[node name="TopRowButtons" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons"]
+theme_override_constants/separation = 4
+
+[node name="BottomRowButtons" type="HBoxContainer" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons"]
+visible = false
+theme_override_constants/separation = 4
+
+[node name="OverviewButton" type="Button" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons/TopRowButtons"]
+size_flags_horizontal = 3
+icon = ExtResource("9")
+text = "1"
+
+[node name="LaborButton" type="Button" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons/TopRowButtons"]
+size_flags_horizontal = 3
+icon = ExtResource("4")
+text = "2"
+
+[node name="InspectButton" type="Button" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons/TopRowButtons"]
+size_flags_horizontal = 3
+icon = ExtResource("10")
+text = "3"
+
+[node name="DebugButton" type="Button" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons/TopRowButtons"]
+size_flags_horizontal = 3
+icon = ExtResource("5")
+text = "4"
+
+[node name="ScreenButton" type="Button" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack/MenuButtons/TopRowButtons"]
+size_flags_horizontal = 3
+icon = ExtResource("3")
+text = "5"
+
+[node name="MenuHintLabel" type="Label" parent="TopBar/TopMargin/TopRow/MenuPanel/MenuMargin/MenuStack"]
+visible = false
+text = "1-5 menus  Esc pause"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.44, 0.50, 0.54, 1)
+
+[node name="BuildPalette" type="PanelContainer" parent="."]
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 82.0
+offset_right = 172.0
+offset_bottom = 296.0
+
+[node name="PaletteMargin" type="MarginContainer" parent="BuildPalette"]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PaletteStack" type="VBoxContainer" parent="BuildPalette/PaletteMargin"]
+theme_override_constants/separation = 4
+
+[node name="HeaderRow" type="HBoxContainer" parent="BuildPalette/PaletteMargin/PaletteStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="BuildPalette/PaletteMargin/PaletteStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="BuildPalette/PaletteMargin/PaletteStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Build"
+theme_override_font_sizes/font_size = 13
+
+[node name="HelpLabel" type="Label" parent="BuildPalette/PaletteMargin/PaletteStack"]
+text = "B shelter  C fire  V stockpile"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 9
+theme_override_colors/font_color = Color(0.44, 0.50, 0.54, 1)
+
+[node name="BuildButtons" type="VBoxContainer" parent="BuildPalette/PaletteMargin/PaletteStack"]
+theme_override_constants/separation = 3
+
+[node name="ShelterButton" type="Button" parent="BuildPalette/PaletteMargin/PaletteStack/BuildButtons"]
+custom_minimum_size = Vector2(0, 28)
+icon = ExtResource("7")
+text = "Shelter [B]"
+
+[node name="CampfireButton" type="Button" parent="BuildPalette/PaletteMargin/PaletteStack/BuildButtons"]
+custom_minimum_size = Vector2(0, 28)
+icon = ExtResource("5")
+text = "Campfire [C]"
+
+[node name="StockpileButton" type="Button" parent="BuildPalette/PaletteMargin/PaletteStack/BuildButtons"]
+custom_minimum_size = Vector2(0, 28)
+icon = ExtResource("8")
+text = "Stockpile [V]"
+
+[node name="BeaconButton" type="Button" parent="BuildPalette/PaletteMargin/PaletteStack/BuildButtons"]
+visible = false
+custom_minimum_size = Vector2(0, 28)
+icon = ExtResource("9")
+text = "Beacon"
+
+[node name="RosterPanel" type="PanelContainer" parent="."]
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = 82.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="RosterMargin" type="MarginContainer" parent="RosterPanel"]
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="RosterStack" type="VBoxContainer" parent="RosterPanel/RosterMargin"]
+theme_override_constants/separation = 6
+
+[node name="HeaderRow" type="HBoxContainer" parent="RosterPanel/RosterMargin/RosterStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="RosterPanel/RosterMargin/RosterStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="RosterPanel/RosterMargin/RosterStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Crew"
+theme_override_font_sizes/font_size = 13
+
+[node name="HelpLabel" type="Label" parent="RosterPanel/RosterMargin/RosterStack"]
+visible = false
+text = "Crew status"
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.44, 0.50, 0.54, 1)
+
+[node name="RosterScroll" type="ScrollContainer" parent="RosterPanel/RosterMargin/RosterStack"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="RosterEntries" type="VBoxContainer" parent="RosterPanel/RosterMargin/RosterStack/RosterScroll"]
+size_flags_horizontal = 3
+theme_override_constants/separation = 5
+
+[node name="EmptyLabel" type="Label" parent="RosterPanel/RosterMargin/RosterStack/RosterScroll/RosterEntries"]
+custom_minimum_size = Vector2(0, 200)
+autowrap_mode = 2
+text = "Awaiting roster feed"
+theme_override_colors/font_color = Color(0.44, 0.50, 0.54, 1)
+
+[node name="BottomInspector" type="PanelContainer" parent="."]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 186.0
+offset_top = -104.0
+offset_right = -254.0
+offset_bottom = -16.0
+
+[node name="InspectorMargin" type="MarginContainer" parent="BottomInspector"]
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="InspectorStack" type="VBoxContainer" parent="BottomInspector/InspectorMargin"]
+theme_override_constants/separation = 4
+
+[node name="HeaderRow" type="HBoxContainer" parent="BottomInspector/InspectorMargin/InspectorStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="BottomInspector/InspectorMargin/InspectorStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="BottomInspector/InspectorMargin/InspectorStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Inspector"
+theme_override_font_sizes/font_size = 13
+
+[node name="PrimaryActionButton" type="Button" parent="BottomInspector/InspectorMargin/InspectorStack/HeaderRow"]
+custom_minimum_size = Vector2(128, 0)
+text = "Action"
+
+[node name="StatusLabel" type="Label" parent="BottomInspector/InspectorMargin/InspectorStack"]
+text = "Nothing selected."
+autowrap_mode = 2
+
+[node name="HintLabel" type="Label" parent="BottomInspector/InspectorMargin/InspectorStack"]
+text = "Select something in the world."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="ActionLabel" type="Label" parent="BottomInspector/InspectorMargin/InspectorStack"]
+visible = false
+text = ""
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.88, 0.82, 0.64, 1)
+
+[node name="OverviewPopup" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 82.0
+offset_right = 340.0
+offset_bottom = -16.0
+
+[node name="PanelMargin" type="MarginContainer" parent="OverviewPopup"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="OverviewStack" type="VBoxContainer" parent="OverviewPopup/PanelMargin"]
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="OverviewPopup/PanelMargin/OverviewStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Overview"
+theme_override_font_sizes/font_size = 15
+
+[node name="CloseButton" type="Button" parent="OverviewPopup/PanelMargin/OverviewStack/HeaderRow"]
+custom_minimum_size = Vector2(42, 0)
+text = "X"
+
+[node name="ObjectivePanel" type="PanelContainer" parent="OverviewPopup/PanelMargin/OverviewStack"]
+
+[node name="ObjectiveMargin" type="MarginContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ObjectiveStack" type="VBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel/ObjectiveMargin"]
+theme_override_constants/separation = 6
+
+[node name="ObjectiveHeader" type="HBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel/ObjectiveMargin/ObjectiveStack"]
+theme_override_constants/separation = 6
+
+[node name="ObjectiveIcon" type="TextureRect" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel/ObjectiveMargin/ObjectiveStack/ObjectiveHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ObjectiveTitle" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel/ObjectiveMargin/ObjectiveStack/ObjectiveHeader"]
+text = "Objective"
+theme_override_font_sizes/font_size = 13
+
+[node name="MilestoneLabel" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel/ObjectiveMargin/ObjectiveStack"]
+text = "Gather 6 wood and 4 scrap for the Archive Beacon."
+autowrap_mode = 2
+
+[node name="PhaseObjectiveLabel" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/ObjectivePanel/ObjectiveMargin/ObjectiveStack"]
+text = "Landing: secure food and queue shelter before the colony drifts into idle panic."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="ResearchPanel" type="PanelContainer" parent="OverviewPopup/PanelMargin/OverviewStack"]
+
+[node name="ResearchMargin" type="MarginContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ResearchStack" type="VBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel/ResearchMargin"]
+theme_override_constants/separation = 8
+
+[node name="ResearchHeader" type="HBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel/ResearchMargin/ResearchStack"]
+theme_override_constants/separation = 6
+
+[node name="ResearchIcon" type="TextureRect" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel/ResearchMargin/ResearchStack/ResearchHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResearchTitle" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel/ResearchMargin/ResearchStack/ResearchHeader"]
+text = "Research"
+theme_override_font_sizes/font_size = 13
+
+[node name="ResearchHelpLabel" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel/ResearchMargin/ResearchStack"]
+text = "Spend Data on run boosts."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="ResearchButtons" type="VBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/ResearchPanel/ResearchMargin/ResearchStack"]
+theme_override_constants/separation = 8
+
+[node name="RosterPanel" type="PanelContainer" parent="OverviewPopup/PanelMargin/OverviewStack"]
+size_flags_vertical = 3
+
+[node name="RosterMargin" type="MarginContainer" parent="OverviewPopup/PanelMargin/OverviewStack/RosterPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="RosterStack" type="VBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/RosterPanel/RosterMargin"]
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="RosterHeader" type="HBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/RosterPanel/RosterMargin/RosterStack"]
+theme_override_constants/separation = 6
+
+[node name="RosterIcon" type="TextureRect" parent="OverviewPopup/PanelMargin/OverviewStack/RosterPanel/RosterMargin/RosterStack/RosterHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="RosterTitle" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/RosterPanel/RosterMargin/RosterStack/RosterHeader"]
+text = "Colonists"
+theme_override_font_sizes/font_size = 13
+
+[node name="ColonistLabel" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/RosterPanel/RosterMargin/RosterStack"]
+text = "Awaiting roster feed"
+size_flags_vertical = 3
+autowrap_mode = 2
+
+[node name="OrderPanel" type="PanelContainer" parent="OverviewPopup/PanelMargin/OverviewStack"]
+
+[node name="OrderMargin" type="MarginContainer" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="OrderStack" type="VBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel/OrderMargin"]
+theme_override_constants/separation = 8
+
+[node name="OrderHeader" type="HBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel/OrderMargin/OrderStack"]
+theme_override_constants/separation = 6
+
+[node name="OrderIcon" type="TextureRect" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel/OrderMargin/OrderStack/OrderHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="OrderTitle" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel/OrderMargin/OrderStack/OrderHeader"]
+text = "Direct Orders"
+theme_override_font_sizes/font_size = 13
+
+[node name="DirectOrderHelpLabel" type="Label" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel/OrderMargin/OrderStack"]
+text = "Pick a colonist, then click a node."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="DirectOrderButtons" type="VBoxContainer" parent="OverviewPopup/PanelMargin/OverviewStack/OrderPanel/OrderMargin/OrderStack"]
+theme_override_constants/separation = 8
+
+[node name="LaborPopup" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = 82.0
+offset_right = 430.0
+offset_bottom = -16.0
+
+[node name="PanelMargin" type="MarginContainer" parent="LaborPopup"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="LaborStack" type="VBoxContainer" parent="LaborPopup/PanelMargin"]
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="LaborPopup/PanelMargin/LaborStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="LaborPopup/PanelMargin/LaborStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="LaborPopup/PanelMargin/LaborStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Labor"
+theme_override_font_sizes/font_size = 15
+
+[node name="CloseButton" type="Button" parent="LaborPopup/PanelMargin/LaborStack/HeaderRow"]
+custom_minimum_size = Vector2(42, 0)
+text = "X"
+
+[node name="PresetPanel" type="PanelContainer" parent="LaborPopup/PanelMargin/LaborStack"]
+
+[node name="PresetMargin" type="MarginContainer" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="PresetStack" type="VBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin"]
+theme_override_constants/separation = 8
+
+[node name="PresetHeader" type="HBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack"]
+theme_override_constants/separation = 6
+
+[node name="PresetIcon" type="TextureRect" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack/PresetHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PresetTitle" type="Label" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack/PresetHeader"]
+text = "Priority Presets"
+theme_override_font_sizes/font_size = 13
+
+[node name="PresetHelpLabel" type="Label" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack"]
+text = "Apply a colony labor preset."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="PresetButtons" type="HBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack"]
+theme_override_constants/separation = 8
+
+[node name="StarterRolesButton" type="Button" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack/PresetButtons"]
+size_flags_horizontal = 3
+text = "Starter Roles"
+
+[node name="SalvagePushButton" type="Button" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack/PresetButtons"]
+size_flags_horizontal = 3
+text = "Salvage Push"
+
+[node name="CrisisFocusButton" type="Button" parent="LaborPopup/PanelMargin/LaborStack/PresetPanel/PresetMargin/PresetStack/PresetButtons"]
+size_flags_horizontal = 3
+text = "Crisis Focus"
+
+[node name="PriorityPanel" type="PanelContainer" parent="LaborPopup/PanelMargin/LaborStack"]
+size_flags_vertical = 3
+
+[node name="PriorityMargin" type="MarginContainer" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="PriorityStack" type="VBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin"]
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="PriorityHeader" type="HBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin/PriorityStack"]
+theme_override_constants/separation = 6
+
+[node name="PriorityIcon" type="TextureRect" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin/PriorityStack/PriorityHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PriorityTitle" type="Label" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin/PriorityStack/PriorityHeader"]
+text = "Labor Priorities"
+theme_override_font_sizes/font_size = 13
+
+[node name="PriorityHelpLabel" type="Label" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin/PriorityStack"]
+text = "Click to cycle 1 -> 2 -> 3 -> -."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="PriorityScroll" type="ScrollContainer" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin/PriorityStack"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="PriorityGrid" type="GridContainer" parent="LaborPopup/PanelMargin/LaborStack/PriorityPanel/PriorityMargin/PriorityStack/PriorityScroll"]
+size_flags_horizontal = 3
+columns = 8
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+
+[node name="ZonePanel" type="PanelContainer" parent="LaborPopup/PanelMargin/LaborStack"]
+
+[node name="ZoneMargin" type="MarginContainer" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ZoneStack" type="VBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel/ZoneMargin"]
+theme_override_constants/separation = 8
+
+[node name="ZoneHeader" type="HBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel/ZoneMargin/ZoneStack"]
+theme_override_constants/separation = 6
+
+[node name="ZoneIcon" type="TextureRect" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel/ZoneMargin/ZoneStack/ZoneHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("7")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ZoneTitle" type="Label" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel/ZoneMargin/ZoneStack/ZoneHeader"]
+text = "Zone Permissions"
+theme_override_font_sizes/font_size = 13
+
+[node name="ZoneHelpLabel" type="Label" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel/ZoneMargin/ZoneStack"]
+text = "Set work scope: all map or zone only."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="ZoneButtons" type="VBoxContainer" parent="LaborPopup/PanelMargin/LaborStack/ZonePanel/ZoneMargin/ZoneStack"]
+theme_override_constants/separation = 8
+
+[node name="InspectPopup" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -280.0
+offset_top = 82.0
+offset_right = -16.0
+offset_bottom = -16.0
+
+[node name="PanelMargin" type="MarginContainer" parent="InspectPopup"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="InspectStack" type="VBoxContainer" parent="InspectPopup/PanelMargin"]
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="InspectPopup/PanelMargin/InspectStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="InspectPopup/PanelMargin/InspectStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="InspectPopup/PanelMargin/InspectStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Inspect"
+theme_override_font_sizes/font_size = 13
+
+[node name="CloseButton" type="Button" parent="InspectPopup/PanelMargin/InspectStack/HeaderRow"]
+custom_minimum_size = Vector2(42, 0)
+text = "X"
+
+[node name="InspectorPanel" type="PanelContainer" parent="InspectPopup/PanelMargin/InspectStack"]
+size_flags_vertical = 3
+
+[node name="InspectorMargin" type="MarginContainer" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="InspectorStack" type="VBoxContainer" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin"]
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="InspectorHeader" type="HBoxContainer" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin/InspectorStack"]
+theme_override_constants/separation = 6
+
+[node name="InspectorIcon" type="TextureRect" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin/InspectorStack/InspectorHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="InspectorTitle" type="Label" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin/InspectorStack/InspectorHeader"]
+text = "Selected"
+theme_override_font_sizes/font_size = 13
+
+[node name="DirectiveLabel" type="Label" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin/InspectorStack"]
+text = "Click a resource node to assign work."
+autowrap_mode = 2
+
+[node name="SelectionLabel" type="Label" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin/InspectorStack"]
+text = "Nothing selected."
+autowrap_mode = 2
+
+[node name="ActionLabel" type="Label" parent="InspectPopup/PanelMargin/InspectStack/InspectorPanel/InspectorMargin/InspectorStack"]
+visible = false
+text = "No recent action."
+autowrap_mode = 2
+
+[node name="HintPanel" type="PanelContainer" parent="InspectPopup/PanelMargin/InspectStack"]
+
+[node name="HintMargin" type="MarginContainer" parent="InspectPopup/PanelMargin/InspectStack/HintPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="HintStack" type="VBoxContainer" parent="InspectPopup/PanelMargin/InspectStack/HintPanel/HintMargin"]
+theme_override_constants/separation = 6
+
+[node name="HintHeader" type="HBoxContainer" parent="InspectPopup/PanelMargin/InspectStack/HintPanel/HintMargin/HintStack"]
+theme_override_constants/separation = 6
+
+[node name="HintIcon" type="TextureRect" parent="InspectPopup/PanelMargin/InspectStack/HintPanel/HintMargin/HintStack/HintHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HintTitle" type="Label" parent="InspectPopup/PanelMargin/InspectStack/HintPanel/HintMargin/HintStack/HintHeader"]
+text = "Controls"
+theme_override_font_sizes/font_size = 13
+
+[node name="CameraHelpLabel" type="Label" parent="InspectPopup/PanelMargin/InspectStack/HintPanel/HintMargin/HintStack"]
+text = "WASD or arrows pan. Wheel zooms. Middle drag pans."
+autowrap_mode = 2
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="DebugPopup" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -340.0
+offset_top = -250.0
+offset_right = 340.0
+offset_bottom = 250.0
+
+[node name="PanelMargin" type="MarginContainer" parent="DebugPopup"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="DebugStack" type="VBoxContainer" parent="DebugPopup/PanelMargin"]
+theme_override_constants/separation = 10
+
+[node name="HeaderRow" type="HBoxContainer" parent="DebugPopup/PanelMargin/DebugStack"]
+theme_override_constants/separation = 8
+
+[node name="TitleIcon" type="TextureRect" parent="DebugPopup/PanelMargin/DebugStack/HeaderRow"]
+custom_minimum_size = Vector2(16, 16)
+texture = ExtResource("5")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="DebugPopup/PanelMargin/DebugStack/HeaderRow"]
+size_flags_horizontal = 3
+text = "Debug"
+theme_override_font_sizes/font_size = 13
+
+[node name="CloseButton" type="Button" parent="DebugPopup/PanelMargin/DebugStack/HeaderRow"]
+custom_minimum_size = Vector2(42, 0)
+text = "X"
+
+[node name="TaskPanel" type="PanelContainer" parent="DebugPopup/PanelMargin/DebugStack"]
+size_flags_vertical = 3
+
+[node name="TaskMargin" type="MarginContainer" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="TaskStack" type="VBoxContainer" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin"]
+theme_override_constants/separation = 8
+size_flags_vertical = 3
+
+[node name="TaskHeader" type="HBoxContainer" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin/TaskStack"]
+theme_override_constants/separation = 6
+
+[node name="TaskIcon" type="TextureRect" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin/TaskStack/TaskHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("4")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="TaskTitle" type="Label" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin/TaskStack/TaskHeader"]
+text = "Tasks"
+theme_override_font_sizes/font_size = 13
+
+[node name="TaskSub" type="Label" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin/TaskStack"]
+text = "All task records with current state"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="TaskScroll" type="ScrollContainer" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin/TaskStack"]
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="TaskListLabel" type="Label" parent="DebugPopup/PanelMargin/DebugStack/TaskPanel/TaskMargin/TaskStack/TaskScroll"]
+custom_minimum_size = Vector2(0, 240)
+autowrap_mode = 2
+text = "No task data yet."
+
+[node name="ColonistPanel" type="PanelContainer" parent="DebugPopup/PanelMargin/DebugStack"]
+
+[node name="ColonistMargin" type="MarginContainer" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel"]
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="ColonistStack" type="VBoxContainer" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel/ColonistMargin"]
+theme_override_constants/separation = 8
+
+[node name="ColonistHeader" type="HBoxContainer" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel/ColonistMargin/ColonistStack"]
+theme_override_constants/separation = 6
+
+[node name="ColonistIcon" type="TextureRect" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel/ColonistMargin/ColonistStack/ColonistHeader"]
+custom_minimum_size = Vector2(14, 14)
+texture = ExtResource("10")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ColonistTitle" type="Label" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel/ColonistMargin/ColonistStack/ColonistHeader"]
+text = "Colonist Reasoning"
+theme_override_font_sizes/font_size = 13
+
+[node name="ColonistSub" type="Label" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel/ColonistMargin/ColonistStack"]
+text = "Current task choice and status text"
+theme_override_font_sizes/font_size = 10
+theme_override_colors/font_color = Color(0.48, 0.54, 0.58, 1)
+
+[node name="ColonistDebugLabel" type="Label" parent="DebugPopup/PanelMargin/DebugStack/ColonistPanel/ColonistMargin/ColonistStack"]
+autowrap_mode = 2
+text = "Awaiting colonist data."
+
+[node name="ResultOverlay" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -160.0
+offset_right = 230.0
+offset_bottom = 160.0
+
+[node name="ResultMargin" type="MarginContainer" parent="ResultOverlay"]
+theme_override_constants/margin_left = 22
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 22
+theme_override_constants/margin_bottom = 20
+
+[node name="ResultStack" type="VBoxContainer" parent="ResultOverlay/ResultMargin"]
+theme_override_constants/separation = 12
+
+[node name="ResultHeader" type="HBoxContainer" parent="ResultOverlay/ResultMargin/ResultStack"]
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="ResultIcon" type="TextureRect" parent="ResultOverlay/ResultMargin/ResultStack/ResultHeader"]
+custom_minimum_size = Vector2(18, 18)
+texture = ExtResource("9")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="ResultTitle" type="Label" parent="ResultOverlay/ResultMargin/ResultStack/ResultHeader"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+text = "Run Complete"
+
+[node name="ResultBody" type="Label" parent="ResultOverlay/ResultMargin/ResultStack"]
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Archive Beacon online."
+
+[node name="UpgradeLabel" type="Label" parent="ResultOverlay/ResultMargin/ResultStack"]
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Field Rations locked."
+
+[node name="UpgradeButtons" type="VBoxContainer" parent="ResultOverlay/ResultMargin/ResultStack"]
+theme_override_constants/separation = 8
+
+[node name="PauseOverlay" type="PanelContainer" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -120.0
+offset_right = 170.0
+offset_bottom = 120.0
+
+[node name="PauseMargin" type="MarginContainer" parent="PauseOverlay"]
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="PauseStack" type="VBoxContainer" parent="PauseOverlay/PauseMargin"]
+theme_override_constants/separation = 12
+
+[node name="PauseHeader" type="HBoxContainer" parent="PauseOverlay/PauseMargin/PauseStack"]
+alignment = 1
+theme_override_constants/separation = 8
+
+[node name="PauseIcon" type="TextureRect" parent="PauseOverlay/PauseMargin/PauseStack/PauseHeader"]
+custom_minimum_size = Vector2(18, 18)
+texture = ExtResource("3")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="PauseTitle" type="Label" parent="PauseOverlay/PauseMargin/PauseStack/PauseHeader"]
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 24
+text = "Paused"
+
+[node name="PauseHelpLabel" type="Label" parent="PauseOverlay/PauseMargin/PauseStack"]
+horizontal_alignment = 1
+autowrap_mode = 2
+text = "Pause the run, restart, or quit."
+
+[node name="PauseButtons" type="VBoxContainer" parent="PauseOverlay/PauseMargin/PauseStack"]
+theme_override_constants/separation = 8
+
+[node name="ResumeButton" type="Button" parent="PauseOverlay/PauseMargin/PauseStack/PauseButtons"]
+custom_minimum_size = Vector2(0, 28)
+text = "Resume"
+
+[node name="RestartButton" type="Button" parent="PauseOverlay/PauseMargin/PauseStack/PauseButtons"]
+custom_minimum_size = Vector2(0, 28)
+text = "Restart Run"
+
+[node name="QuitButton" type="Button" parent="PauseOverlay/PauseMargin/PauseStack/PauseButtons"]
+custom_minimum_size = Vector2(0, 28)
+text = "Quit"

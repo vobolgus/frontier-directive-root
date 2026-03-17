@@ -1,0 +1,28 @@
+{
+  "resources": [
+    {
+      "id": "food",
+      "label": "Food"
+    },
+    {
+      "id": "meals",
+      "label": "Meals"
+    },
+    {
+      "id": "data",
+      "label": "Data"
+    },
+    {
+      "id": "wood",
+      "label": "Wood"
+    },
+    {
+      "id": "scrap",
+      "label": "Scrap"
+    },
+    {
+      "id": "archive_points",
+      "label": "Archive Points"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/world.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/world/HarvestNode.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/world/StockpileZone.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/world/RepairAnchor.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/world/ArchiveBeacon.tscn" id="5"]
+[ext_resource type="Script" path="res://scripts/world/world_grid.gd" id="6"]
+[ext_resource type="PackedScene" path="res://scenes/world/WorkZone.tscn" id="7"]
+
+[node name="World" type="Node2D"]
+script = ExtResource("1")
+
+[node name="Ground" type="Polygon2D" parent="."]
+polygon = PackedVector2Array(0, 0, 1920, 0, 1920, 1088, 0, 1088)
+color = Color(0.15, 0.17, 0.18, 1)
+
+[node name="GridOverlay" type="Node2D" parent="."]
+script = ExtResource("6")
+
+[node name="ColonistSpawnA" type="Marker2D" parent="."]
+position = Vector2(432, 432)
+
+[node name="ColonistSpawnB" type="Marker2D" parent="."]
+position = Vector2(496, 432)
+
+[node name="ColonistSpawnC" type="Marker2D" parent="."]
+position = Vector2(560, 432)
+
+[node name="WorkZone" parent="." instance=ExtResource("7")]
+position = Vector2(528, 432)
+
+[node name="StockpileZone" parent="." instance=ExtResource("3")]
+position = Vector2(416, 624)
+
+[node name="RationCooler" parent="." instance=ExtResource("4")]
+position = Vector2(928, 576)
+
+[node name="SignalMast" parent="." instance=ExtResource("4")]
+position = Vector2(1216, 544)
+display_name = "Signal Mast"
+crisis_id = "signal_blackout"
+emergency_task_seconds = 5.5
+
+[node name="ArchiveBeacon" parent="." instance=ExtResource("5")]
+position = Vector2(1472, 416)
+
+[node name="Blueprints" type="Node2D" parent="."]
+
+[node name="HarvestNodes" type="Node2D" parent="."]
+
+[node name="BerryBushA" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(272, 176)
+display_name = "Berry Bush"
+resource_id = "food"
+task_seconds = 2.0
+reward_amount = 1
+base_priority = 3
+max_harvests = 8
+
+[node name="BerryBushB" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(752, 240)
+display_name = "Berry Bush"
+resource_id = "food"
+task_seconds = 2.0
+reward_amount = 1
+base_priority = 3
+max_harvests = 8
+
+[node name="BerryBushC" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1168, 848)
+display_name = "Berry Bush"
+resource_id = "food"
+task_seconds = 2.0
+reward_amount = 1
+base_priority = 3
+max_harvests = 8
+
+[node name="BerryBushD" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1584, 208)
+display_name = "Berry Bush"
+resource_id = "food"
+task_seconds = 2.0
+reward_amount = 1
+base_priority = 3
+max_harvests = 8
+
+[node name="PineTree" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1328, 368)
+display_name = "Pine Tree"
+resource_id = "wood"
+task_seconds = 3.0
+reward_amount = 2
+base_priority = 3
+max_harvests = 4
+
+[node name="FallenTimber" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1488, 592)
+display_name = "Fallen Timber"
+resource_id = "wood"
+task_seconds = 3.0
+reward_amount = 2
+base_priority = 3
+max_harvests = 3
+
+[node name="SupplyCrate" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1648, 752)
+display_name = "Supply Crate"
+job_type = "haul"
+resource_id = "scrap"
+task_seconds = 2.5
+reward_amount = 1
+base_priority = 2
+max_harvests = 2
+
+[node name="SupplyCrateB" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1072, 208)
+display_name = "Supply Crate"
+job_type = "haul"
+resource_id = "scrap"
+task_seconds = 2.5
+reward_amount = 1
+base_priority = 2
+max_harvests = 3
+
+[node name="WreckagePile" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1776, 496)
+display_name = "Wreckage Pile"
+job_type = "haul"
+resource_id = "scrap"
+task_seconds = 3.0
+reward_amount = 1
+base_priority = 2
+max_harvests = 2
+
+[node name="SurveyBeacon" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(864, 320)
+display_name = "Survey Beacon"
+job_type = "research"
+resource_id = "data"
+task_seconds = 4.0
+reward_amount = 1
+base_priority = 2
+max_harvests = 2
+
+[node name="SignalCache" parent="HarvestNodes" instance=ExtResource("2")]
+position = Vector2(1536, 304)
+display_name = "Signal Cache"
+job_type = "research"
+resource_id = "data"
+task_seconds = 4.5
+reward_amount = 1
+base_priority = 2
+max_harvests = 2

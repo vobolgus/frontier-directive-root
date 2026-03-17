@@ -1,0 +1,32 @@
+{
+  "job_families": [
+    {
+      "id": "emergency",
+      "default_priority": 1
+    },
+    {
+      "id": "gather",
+      "default_priority": 2
+    },
+    {
+      "id": "haul",
+      "default_priority": 3
+    },
+    {
+      "id": "build",
+      "default_priority": 2
+    },
+    {
+      "id": "craft",
+      "default_priority": 3
+    },
+    {
+      "id": "research",
+      "default_priority": 0
+    },
+    {
+      "id": "defend",
+      "default_priority": 0
+    }
+  ]
+}
